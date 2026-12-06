@@ -192,10 +192,10 @@ class OptionGroupMixin:
         self, arg: click.Argument, ctx: click.Context
     ) -> tuple[str, str]:
         """Like Argument.get_help_record, but it returns a tuple even if help is empty"""
-        return arg.make_metavar(ctx), getattr(arg, "help", "")
+        return arg.make_metavar(ctx), arg.help or ""
 
     def get_arguments_help_section(self, ctx: click.Context) -> HelpSection | None:
-        args_with_help = (arg for arg in self.arguments if getattr(arg, "help", None))
+        args_with_help = (arg for arg in self.arguments if arg.help)
         if not any(args_with_help):
             return None
         return HelpSection(

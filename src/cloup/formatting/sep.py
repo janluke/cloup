@@ -9,7 +9,7 @@ help sections.
 import abc
 from collections.abc import Sequence
 from itertools import zip_longest
-from typing import Protocol, Union
+from typing import ClassVar, Protocol, Union
 
 SepType = Union[str, "SepGenerator"]
 
@@ -197,10 +197,10 @@ class Hline(SepGenerator):
     """
 
     # Workaround: PyCharm auto-completion doesn't work without these declarations
-    solid: "Hline"
-    dashed: "Hline"
-    densely_dashed: "Hline"
-    dotted: "Hline"
+    solid: ClassVar["Hline"]
+    dashed: ClassVar["Hline"]
+    densely_dashed: ClassVar["Hline"]
+    dotted: ClassVar["Hline"]
 
     def __init__(self, pattern: str):
         self.pattern = pattern
