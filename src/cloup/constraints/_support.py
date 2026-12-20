@@ -186,20 +186,20 @@ class ConstraintMixin:
             for constr in self.all_constraints:
                 constr.check_consistency()
 
-        args = super().parse_args(ctx, args)  # type: ignore
+        parsed_args: list[str] = super().parse_args(ctx, args)  # type: ignore[misc]
 
         # Skip constraints checking if the user wants to see --help for subcommand
         # or if resilient parsing is enabled
         should_show_subcommand_help = isinstance(ctx.command, click.Group) and any(
-            help_flag in args for help_flag in ctx.help_option_names
+            help_flag in parsed_args for help_flag in ctx.help_option_names
         )
         if ctx.resilient_parsing or should_show_subcommand_help:
-            return args
+            return parsed_args
 
         # Check constraints
         for constr in self.all_constraints:
             constr.check_values(ctx)
-        return args
+        return parsed_args
 
     def get_param_by_name(self, name: str) -> click.Parameter:
         try:
