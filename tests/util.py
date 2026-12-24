@@ -25,6 +25,10 @@ def bool_opt(*args, **kwargs):
     return click.Option(*args, type=bool, **kwargs)
 
 
+def count_opt(*args, **kwargs):
+    return click.Option(*args, count=True, **kwargs)
+
+
 def flag_opt(*args, **kwargs):
     return click.Option(*args, is_flag=True, **kwargs)
 
