@@ -73,18 +73,22 @@ CLI user nor by the developer.
       - ``None``
       - ``value is not None``
       - even if empty
-    * - number
+    * - number with ``count=False``
       - ``None``
       - ``value is not None``
       - even if zero
-    * - boolean non-flag
-      - ``None``
-      - ``value is not None``
-      - even if ``False``
+    * - number with ``count=True``
+      - ``0``
+      - ``value > 0``
+      -
     * - boolean flag
       - ``False``
       - ``value is True``
       -
+    * - boolean non-flag
+      - ``None``
+      - ``value is not None``
+      - even if ``False``
     * - tuple
       - ``()``
       - ``len(value) > 0``

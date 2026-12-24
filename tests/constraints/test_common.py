@@ -10,7 +10,15 @@ from cloup.constraints.common import (
     join_with_and,
     param_value_is_set,
 )
-from tests.util import bool_opt, flag_opt, int_opt, multi_opt, parametrize, tuple_opt
+from tests.util import (
+    bool_opt,
+    count_opt,
+    flag_opt,
+    int_opt,
+    multi_opt,
+    parametrize,
+    tuple_opt,
+)
 
 
 @parametrize(
@@ -21,6 +29,9 @@ from tests.util import bool_opt, flag_opt, int_opt, multi_opt, parametrize, tupl
     (Option, "bu", True),
     (int_opt, 0, True),
     (bool_opt, False, True),  # non-flag boolean opts are set even if False
+    (count_opt, 0, False),  # this means the flag was never provided
+    (count_opt, 1, True),
+    (count_opt, 2, True),
     (flag_opt, False, False),
     (flag_opt, True, True),
     (tuple_opt, (), False),

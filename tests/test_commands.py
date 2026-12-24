@@ -405,3 +405,23 @@ def test_deprecation_label_is_correctly_applied_to_cloup_arguments(runner):
           --help         Show this message and exit.
         """
     )
+
+
+def test_command_with_mutually_exclusive_options_including_a_count_one(runner):
+    """Replicates a reported bug due to options with count=True being recognized as set
+    even when their value was equal to 0: https://github.com/janluke/cloup/issues/252"""
+
+    @cloup.command()
+    @cloup.option("-v", "--verbose", count=True)
+    @cloup.option("-q", "--quiet", is_flag=True)
+    @cloup.constraint(mutually_exclusive, ["verbose", "quiet"])
+    def cli(verbose, quiet):
+        print(verbose, quiet)
+
+    result = runner.invoke(cli, ["-q"])
+    assert result.exit_code == 0
+    assert result.output.strip() == "0 True"
+
+    result = runner.invoke(cli, ["-q", "-v"])
+    assert result.exit_code == 2
+    assert "mutually exclusive" in result.output.strip()
